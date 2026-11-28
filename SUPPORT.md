@@ -20,7 +20,7 @@ Issues are public. Do not put an order number, the e-mail address you paid with 
 1. **Read the end of the log** (see below). A line that starts with `[error]` usually names what failed.
 2. **Press `F7`** in the Steam window and look for lines marked with a cross.
 3. **A dialog titled "Rosetta 2 is required".** Run `softwareupdate --install-rosetta --agree-to-license` in Terminal, then open the app again.
-4. **A dialog titled "SSF Play ... needs the runtime".** You opened one of the four small apps of the full edition and it found no runtime. Drag `SSF Play CS2.app` from the full edition's disk image into the same folder and open the app again. The `SSF Play CS2.app` of the Community Build does not count: its runtime leaves out what the other four apps need.
+4. **A dialog titled "SSF Play ... needs the runtime".** You opened one of the six small apps of the full edition and it found no runtime. Drag `SSF Play CS2.app` from the full edition's disk image into the same folder and open the app again. The `SSF Play CS2.app` of the Community Build does not count: its runtime leaves out what the other six apps need.
 5. **Nothing seems to happen after the setup.** A freshly installed Steam first downloads its own update, about 1.4 GB. If the connection drops during that, Steam quits and the app shows "Steam did not start." Open the app again; the download continues where it stopped.
 6. **The Steam window is black or does not react.** Press `F5` to reconnect, then `F2` to go through Steam's windows.
 7. **A dialog says Steam is running with the settings of another app.** Choose "Restart Steam" to apply the settings of the app you opened. That interrupts downloads and closes a running game.
@@ -76,7 +76,7 @@ Take a picture of the panel (press Shift-Command-4, then Space, then click the d
 
 Some warning signs are expected:
 
-- **D3DMetal: not installed.** It is optional.
+- **D3DMetal: not installed.** It is optional for `SSF Play CS2.app`, and required for `SSF Play BOCW.app` (DirectX 12 only).
 - **On the Community Build, 32-bit DX10/11 and x87 accelerator.** That build leaves both out. They only matter for 32-bit games.
 
 If the Steam window never appears, the panel can be opened from Terminal, provided the first-time setup got as far as copying the runtime (without a runtime the panel has nothing to check). For `SSF Play CS2.app` in Applications:
@@ -98,7 +98,7 @@ cat ~/Library/Application\ Support/SSF\ Play/wine/VERSION-ssfplay
 It looks like this:
 
 ```
-version=1.1.2
+version=1.2.0
 flavor=community
 wine=wine-11.0
 patches=<12 hex digits>
@@ -108,7 +108,7 @@ built=<date>
 
 The full edition says `flavor=full` and has one more line, `x87sidecar=v1.7.0`. Paste the whole output.
 
-If the setup did not get that far, the same file is inside the app that carries the runtime, at `SSF Play CS2.app/Contents/Resources/wine/VERSION-ssfplay`. The four small apps hold a copy of the stamp they expect as `Contents/Resources/runtime-stamp`.
+If the setup did not get that far, the same file is inside the app that carries the runtime, at `SSF Play CS2.app/Contents/Resources/wine/VERSION-ssfplay`. The six small apps hold a copy of the stamp they expect as `Contents/Resources/runtime-stamp`.
 
 ### macOS and the chip
 

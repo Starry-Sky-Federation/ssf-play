@@ -31,6 +31,7 @@ I tested on one machine: a MacBook Pro with an M5 Max, on the macOS 27 beta. The
 | `SSF Play BO2 Zombies.app` | Call of Duty: Black Ops II, Zombies | 32-bit, Direct3D 11 | 32-bit DXMT, with the x87 accelerator | Smooth |
 | `SSF Play MW3.app` | Call of Duty: Modern Warfare 3 (2011), campaign and Special Ops | 32-bit, Direct3D 9 | Wine's wined3d on OpenGL, with the x87 accelerator | Smooth |
 | `SSF Play MW2CR.app` | Call of Duty: Modern Warfare 2 Campaign Remastered, campaign (from Battle.net, not from Steam) | 64-bit, Direct3D 11 | DXMT | Smooth |
+| `SSF Play BOCW.app` | Call of Duty: Black Ops Cold War | 64-bit, Direct3D 12 | Apple D3DMetal (required; you install it yourself) | Smooth |
 
 The statuses are what I saw while playing the games on the test machine.
 
@@ -42,7 +43,7 @@ If you run one of the apps on another Mac, a [compatibility report](https://gith
 
 ## Known issues
 
-None known in version 1.1.2.
+None known in version 1.2.0.
 
 - Fixed in 1.1.1: `SSF Play MW2CR.app` froze when the third mission of its game started, and on the macOS 27 beta the whole display could freeze with it. The app now runs the game on DXMT, with a cap on tessellation, and no longer uses Apple's D3DMetal. Details: <https://play-docs.ssf.network/known-issues/>.
 - While you play, use an English keyboard input source (ABC, for example). A Chinese or Japanese input method takes some keys for itself, the space bar among them, and the game then does not get them.
@@ -52,14 +53,14 @@ None known in version 1.1.2.
 | | Community Build | Full edition |
 |---|---|---|
 | Price | Free | Shown as $10 and charged as ¥1,500 JPY, once; checkout shows the amount in your local currency |
-| Apps | `SSF Play CS2.app` | All six apps in the table above |
+| Apps | `SSF Play CS2.app` | All seven apps in the table above |
 | x87 accelerator | No | Yes |
 | 32-bit DXMT | No | Yes |
 | Disk image | `SSF-Play-Community-<version>.dmg` | `SSF-Play-<version>.dmg` |
 | Where to get it | The [Releases](https://github.com/Starry-Sky-Federation/ssf-play/releases) of this repository | <https://play.ssf.network> |
 
 - **Community Build.** One app, `SSF Play CS2.app`, and a `Read Me.txt`. Its runtime leaves out the x87 accelerator and the 32-bit DXMT; only the old 32-bit games need those, and their apps are not in this build. Use it to find out whether SSF Play runs on your Mac.
-- **Full edition.** All six apps and the complete runtime, with a `Read Me.txt`. It is sold at <https://play.ssf.network>; the terms are at <https://play.ssf.network/legal>. It is not available from this repository.
+- **Full edition.** All seven apps and the complete runtime, with a `Read Me.txt`. It is sold at <https://play.ssf.network>; the terms are at <https://play.ssf.network/legal>. It is not available from this repository.
 
 Both disk images are signed with a Developer ID and notarised by Apple, and the notarisation ticket is stapled to each image. Each release here gives the SHA-256 of its disk image; compare it with the output of `shasum -a 256` on the file you downloaded.
 
@@ -70,19 +71,21 @@ All apps share one runtime, one Steam and one library. A Mac that has the full r
 You need an Apple Silicon Mac with macOS 27 (a beta at the time of writing, and the only version tested), your own Steam account, and the games in its library. Allow about 0.5 GB for the app that carries the runtime, the same again for the copy that the setup makes, about 1.4 GB for the Steam client, and the size of each game.
 
 1. Install Rosetta 2 if it is missing: `softwareupdate --install-rosetta --agree-to-license` in Terminal. The apps check for it and show this command if it is not there.
-2. Open the disk image and drag the apps onto the Applications shortcut. With the full edition, drag all six: only `SSF Play CS2.app` carries the runtime (about 0.5 GB). The other five are under 2 MB each and take the runtime from it on their first run.
-3. Open any of the apps. macOS shows its usual question for an app downloaded from the internet; confirm it. The first-time setup then takes a few minutes and runs once. It copies the runtime to `~/Library/Application Support/SSF Play`, asks once, in `SSF Play CS2.app`, whether to install Apple's D3DMetal (press Return to carry on with the open-source DXMT), creates an isolated Windows environment and installs Steam.
+2. Open the disk image and drag the apps onto the Applications shortcut. With the full edition, drag all seven: only `SSF Play CS2.app` carries the runtime (about 0.5 GB). The other six are under 2 MB each and take the runtime from it on their first run.
+3. Open any of the apps. macOS shows its usual question for an app downloaded from the internet; confirm it. The first-time setup then takes a few minutes and runs once. It copies the runtime to `~/Library/Application Support/SSF Play`, asks once, in `SSF Play CS2.app` or `SSF Play BOCW.app`, whether to install Apple's D3DMetal (press Return to carry on with the open-source DXMT), creates an isolated Windows environment and installs Steam.
 4. Sign in with your own Steam account in the window that opens, and install the game from your library. A freshly installed Steam first updates itself (about 1.4 GB). Once the game is installed, press `F9` or open the app again to start it.
 
 `SSF Play MW2CR.app` is for a game from Battle.net. Its first run installs Battle.net in place of Steam, in a Windows environment of its own, and you sign in with your own Battle.net account.
 
-### Apple D3DMetal (optional, for `SSF Play CS2.app`)
+`SSF Play BOCW.app` is DirectX 12 only and requires Apple's D3DMetal (below). If the game is already installed and D3DMetal is still missing, the app prompts you to install it before launching the game.
 
-D3DMetal is not included and the apps never download it: Apple's licence lets only you download it, for evaluation. If you want it, download it from Apple yourself (free; Apple asks you to sign in with your Apple ID). The file you need is the evaluation environment of Game Porting Toolkit 4.0 beta 3, `Evaluation_environment_for_Windows_games_4.0_beta_3.dmg`, about 27 MB:
+### Apple D3DMetal (optional for `SSF Play CS2.app`, required for `SSF Play BOCW.app`)
+
+D3DMetal is not included and the apps never download it: Apple's licence lets only you download it, for evaluation. If you want it (or to play Black Ops Cold War), download it from Apple yourself (free; Apple asks you to sign in with your Apple ID). The file you need is the evaluation environment of Game Porting Toolkit 4.0 beta 3, `Evaluation_environment_for_Windows_games_4.0_beta_3.dmg`, about 27 MB:
 
 <https://download.developer.apple.com/Developer_Tools/Evaluation_environment_for_Windows_games_4.0_beta_1/Evaluation_environment_for_Windows_games_4.0_beta_3.dmg>
 
-The whole toolkit, `Game_Porting_Toolkit_4.0_beta_3.dmg` (about 100 MB), contains the same and works too: <https://download.developer.apple.com/Developer_Tools/Game_Porting_Toolkit_4.0_beta_1/Game_Porting_Toolkit_4.0_beta_3.dmg>. If the addresses no longer work, sign in at <https://developer.apple.com/download/all/> and search for Evaluation environment for Windows games. Then choose the DMG when the setup asks, or later with `F7` → `Install D3DMetal` in `SSF Play CS2.app`. Before installing, the app shows you Apple's licence for D3DMetal, the Software License Agreement for Game Porting Toolkit. To move to a newer build, download it and use `F7` → `Update D3DMetal`. Apple's Metal Shader Converter is not needed.
+The whole toolkit, `Game_Porting_Toolkit_4.0_beta_3.dmg` (about 100 MB), contains the same and works too: <https://download.developer.apple.com/Developer_Tools/Game_Porting_Toolkit_4.0_beta_1/Game_Porting_Toolkit_4.0_beta_3.dmg>. If the addresses no longer work, sign in at <https://developer.apple.com/download/all/> and search for Evaluation environment for Windows games. Then choose the DMG when the setup asks, or later with `F7` → `Install D3DMetal` in `SSF Play CS2.app` or `SSF Play BOCW.app`. Before installing, the app shows you Apple's licence for D3DMetal, the Software License Agreement for Game Porting Toolkit. To move to a newer build, download it and use `F7` → `Update D3DMetal`. Apple's Metal Shader Converter is not needed.
 
 The setup guide with every dialog, and notes on each game, are in the documentation: <https://play-docs.ssf.network>.
 
@@ -94,8 +97,8 @@ These work in the Steam window of an app. Every other key goes to Steam.
 |---|---|
 | `F9` | Start this app's game |
 | `F8` twice | Turn the x87 accelerator on or off (32-bit games only; restarts Steam) |
-| `F7` | Diagnostics panel: checks each part of the chain; in `SSF Play CS2.app` you can install D3DMetal from there, from your own Game Porting Toolkit download, and later update it from a newer one |
-| `F6` | Show the graphics layer in use. It is fixed per app: `SSF Play CS2.app` uses D3DMetal once you have installed it, DXMT until then. Pressed twice, it starts the installation of D3DMetal while that is missing (restarts Steam) |
+| `F7` | Diagnostics panel: checks each part of the chain; in `SSF Play CS2.app` and `SSF Play BOCW.app` you can install D3DMetal from there, from your own Game Porting Toolkit download, and later update it from a newer one |
+| `F6` | Show the graphics layer in use. It is fixed per app: `SSF Play CS2.app` uses D3DMetal once you have installed it (DXMT until then), and `SSF Play BOCW.app` requires D3DMetal. Pressed twice in either app, it starts the installation of D3DMetal while that is missing (restarts Steam) |
 | `F5` | Reconnect to Steam's interface |
 | `F2` | Show the next Steam window (main window, sign-in, dialogs) |
 
@@ -111,7 +114,7 @@ The environment variable `SSFPLAY_LANG` (`en`, `zh-Hans`, `zh-Hant`, `ja`, `fr`,
 
 ## How it works
 
-- **Wine through Rosetta 2.** Wine lets Windows programs run on other systems without Windows. The runtime is Wine 11.0, built from the sources that CodeWeavers publishes for CrossOver 26.3.0, with six patches. It is an x86_64 program, as the games are, so Rosetta 2 translates it together with the game.
+- **Wine through Rosetta 2.** Wine lets Windows programs run on other systems without Windows. The runtime is Wine 11.0, built from the sources that CodeWeavers publishes for CrossOver 26.3.0, with seven patches. It is an x86_64 program, as the games are, so Rosetta 2 translates it together with the game.
 - **Direct3D on Metal.** Windows games draw with Direct3D; a Mac draws with Metal. DXMT translates Direct3D 10 and 11, comes with the apps and is the default. It is built from source, without changes, at a pinned commit of its main branch (`v0.80-247-gfb45156`). For 64-bit games there is a second choice, Apple's D3DMetal, which also supports Direct3D 12. It is not in any SSF Play download and the apps do not fetch it: you download Apple's Game Porting Toolkit with your own Apple ID, and the app installs D3DMetal from that file after showing you Apple's licence. Direct3D 9 uses Wine's own wined3d.
 - **x87 accelerator** (full edition). Rosetta translates x87 floating-point code slowly, and old 32-bit game engines use a lot of it. athei's x87sidecar takes that translation over inside the 32-bit Wine processes. On the test machine a 32-bit x87 micro-benchmark loop takes 3419 ms without it and 215 ms with it (about 16 times faster, identical results). That is a micro-benchmark of x87 code, not a game frame rate; how much a game gains has not been measured, and 64-bit games do not go through it.
 - **Steam window.** On macOS 27 Wine cannot draw Steam's own window; it stays black. The interface itself is rendered correctly by Steam's built-in browser, so a small native program reads the picture through that browser's debug port and sends mouse and keyboard input back. The game draws in its own window as usual. What this port is open to, and what not, is in [SECURITY.md](SECURITY.md).
@@ -138,17 +141,17 @@ Also:
 SSF Play is built on Wine and DXMT, which are open source. The apps' own programs are not: the launcher and setup scripts, the Steam window and the packaging are proprietary. They are not offered under an open-source licence, and the apps that contain them are covered by the terms at <https://play.ssf.network/legal>. See [LICENSE.md](LICENSE.md).
 
 - **Wine and DXMT are under LGPL-2.1-or-later.** DXMT's `winemetal.so` links LLVM 15.0.7, which is under Apache-2.0 WITH LLVM-exception. x87sidecar is under the MIT licence.
-- **What SSF Play changes and how it builds them is public**, as the LGPL asks: the six patches to Wine, and the scripts that build Wine, DXMT and the libraries Wine uses. DXMT's source is not changed.
+- **What SSF Play changes and how it builds them is public**, as the LGPL asks: the seven patches to Wine, and the scripts that build Wine, DXMT and the libraries Wine uses. DXMT's source is not changed.
 - **Where the source is.** In the same place as the disk images, at `https://play.ssf.network/source/`, as three archives:
   - [`crossover-sources-26.3.0.tar.gz`](https://play.ssf.network/source/crossover-sources-26.3.0.tar.gz): the Wine sources as CodeWeavers publishes them, unchanged (sha256 `ac99c8ca4b3848f3e81784135f023df266b61c2345726ea55a50b3e030dd6872`);
   - [`dxmt-v0.80-247-gfb45156-src.tar.gz`](https://play.ssf.network/source/dxmt-v0.80-247-gfb45156-src.tar.gz): the unmodified DXMT source at commit [`fb45156`](https://github.com/3Shain/dxmt/tree/fb4515681daefb789a4d0f403c4bdbca88f3b3de), with its submodules;
-  - [`ssf-play-lgpl-sources-1.1.2.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.1.2.tar.gz): the patches and the build scripts, for version 1.1.2.
+  - [`ssf-play-lgpl-sources-1.2.0.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.2.0.tar.gz): the patches and the build scripts, for version 1.2.0.
 
   The content of the third archive is also the repository [ssf-play-lgpl-sources](https://github.com/Starry-Sky-Federation/ssf-play-lgpl-sources). The three archives are also attached to every release of the Community Build in this repository, so the free download has its source next to it as well.
 - **The libraries that come with the runtime.** The runtime carries libraries built with MacPorts. Those of eight projects are under the LGPL: gettext, gmp, gnutls, libiconv, libidn2, libtasn1, libunistring and nettle. The rest are under permissive licences, or offer one as a choice. The source archives of all of them, 20 files, are offered in the same place, unchanged, at `https://play.ssf.network/source/<file name>`. Where each archive comes from upstream, and the commits of the Portfiles the libraries were built with, are recorded in `share/licenses/BUNDLED-PORTS.txt` inside the disk image, together with the size and sha256 of each archive.
 
   <details>
-  <summary>The 20 files, for version 1.1.2</summary>
+  <summary>The 20 files, for version 1.2.0</summary>
 
   | Port | Licence the port declares | Source archive |
   |---|---|---|

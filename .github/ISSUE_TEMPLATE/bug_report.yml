@@ -19,7 +19,7 @@ body:
       options:
         - label: I am on an Apple Silicon Mac.
           required: true
-        - label: The game is in my own Steam library and was installed through Steam.
+        - label: The game is in my own Steam (or Battle.net, for MW2CR) library and was installed through it.
           required: true
         - label: This is not about an anti-cheat ban or a game with kernel-level anti-cheat.
           required: true
@@ -47,6 +47,8 @@ body:
         - SSF Play BO2 MP
         - SSF Play BO2 Zombies
         - SSF Play MW3
+        - SSF Play MW2CR
+        - SSF Play BOCW
     validations:
       required: true
 
@@ -77,12 +79,12 @@ body:
         If the first-time setup did not get that far, give the version from the name of the disk image you downloaded.
       render: text
       placeholder: |
-        version=1.1.2
+        version=1.2.0
         flavor=community
         wine=wine-11.0
         patches=0123456789ab
         dxmt=v0.80-247-gfb45156
-        built=20261002
+        built=20261128
     validations:
       required: true
 
@@ -124,7 +126,7 @@ body:
       options:
         - "On"
         - "Off"
-        - Does not apply (SSF Play CS2, or the Community Build)
+        - Does not apply (64-bit apps — CS2, MW2CR, BOCW — or the Community Build)
         - Not sure
     validations:
       required: true
