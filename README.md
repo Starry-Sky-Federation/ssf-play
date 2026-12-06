@@ -32,8 +32,8 @@ I tested on one machine: a MacBook Pro with an M5 Max, on the macOS 27 beta. The
 | `SSF Play MW3.app` | Call of Duty: Modern Warfare 3 (2011), campaign and Special Ops | 32-bit, Direct3D 9 | Wine's wined3d on OpenGL, with the x87 accelerator | Smooth |
 | `SSF Play MW2CR.app` | Call of Duty: Modern Warfare 2 Campaign Remastered, campaign (from Battle.net, not from Steam) | 64-bit, Direct3D 11 | DXMT | Smooth |
 | `SSF Play BOCW.app` | Call of Duty: Black Ops Cold War (Campaign only — **do not enter Multiplayer**: extremely high VAC / Game Ban risk) | 64-bit, Direct3D 12 | Apple D3DMetal (required; you install it yourself) | Smooth (known issue) |
-| `SSF Play Ghosts.app` | Call of Duty: Ghosts, campaign | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then (DXMT untested) | Playable (known issues) |
-| `SSF Play Ghosts MP.app` | Call of Duty: Ghosts, multiplayer / Squads / Extinction (**not yet playtested**) | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then | Included (untested) |
+| `SSF Play Ghosts.app` | Call of Duty: Ghosts, campaign | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then (DXMT untested) | Smooth (known issues) |
+| `SSF Play Ghosts MP.app` | Call of Duty: Ghosts, multiplayer / Squads / Extinction (**servers empty — untested**) | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then | Included (untested) |
 
 The statuses are what I saw while playing the games on the test machine.
 
@@ -45,11 +45,11 @@ If you run one of the apps on another Mac, a [compatibility report](https://gith
 
 ## Known issues
 
-- **`SSF Play Ghosts.app` (Campaign tested playable) & `SSF Play Ghosts MP.app` (new in 1.4.0, NOT YET PLAYTESTED):**
-  1. `SSF Play Ghosts.app` (`209160`): under Apple D3DMetal, the campaign selection screen displays a green screen (the campaign itself is playable); open-source DXMT has not been tested yet for this title.
+- **`SSF Play Ghosts.app` (Campaign tested smooth on M5 Max max settings) & `SSF Play Ghosts MP.app` (servers empty — untested):**
+  1. `SSF Play Ghosts.app` (`209160`): under Apple D3DMetal, **cutscenes and the campaign mission-select screen** display a green screen (in-game campaign gameplay itself runs smoothly at max settings on M5 Max); open-source DXMT has not been tested yet for this title.
   2. `SSF Play Ghosts.app` (`209160`): maximum in-game resolution is limited to the scaled resolution selected in macOS Display settings (HiDPI has no effect).
-  3. `SSF Play Ghosts MP.app` (`209170`, Multiplayer / Squads / Extinction): included in version 1.4.0 for users to try, but **not yet playtested** by the developer. Avoid public VAC matchmaking; stick to Squads (bots) or private matches on a secondary account first.
-  The developer will carry out further testing when time permits. Details: <https://play-docs.ssf.network/known-issues/>.
+  3. `SSF Play Ghosts MP.app` (`209170`, Multiplayer / Squads / Extinction): online servers are currently empty, so multiplayer remains untested by the developer. Avoid public VAC matchmaking; stick to Squads (bots) or private matches on a secondary account first.
+  Details: <https://play-docs.ssf.network/known-issues/>.
 - **`SSF Play BOCW.app`:**
   - **SEVERE WARNING — Do not enter Multiplayer:** entering online Multiplayer carries an extremely high risk of a permanent VAC / Steam Game Ban, and because the PC version is always-online, a permanent ban locks you out of the entire game including the single-player Campaign.
   - Known bug: the optional HD Texture Pack cannot be downloaded. Skip it and play with standard textures.
@@ -128,6 +128,7 @@ The environment variable `SSFPLAY_LANG` (`en`, `zh-Hans`, `zh-Hant`, `ja`, `fr`,
 ## How it works
 
 - **Wine through Rosetta 2.** Wine lets Windows programs run on other systems without Windows. The runtime is Wine 11.0, built from the sources that CodeWeavers publishes for CrossOver 26.3.0, with seven patches. It is an x86_64 program, as the games are, so Rosetta 2 translates it together with the game.
+- **Windows Media Foundation & hardware H.264 decoding.** Starting in 1.4.1, the runtime includes Wine's `winegstreamer` module backed by a minimal LGPL build of GLib 2.78.0 and GStreamer 1.24.4 with macOS `applemedia` (VideoToolbox hardware H.264 decoding and AudioToolbox audio decoding), resolving "Windows Media Feature Pack Missing" errors in Windows games.
 - **Direct3D on Metal.** Windows games draw with Direct3D; a Mac draws with Metal. DXMT translates Direct3D 10 and 11, comes with the apps and is the default. It is built from source, without changes, at a pinned commit of its main branch (`v0.80-247-gfb45156`). For 64-bit games there is a second choice, Apple's D3DMetal, which also supports Direct3D 12. It is not in any SSF Play download and the apps do not fetch it: you download Apple's Game Porting Toolkit with your own Apple ID, and the app installs D3DMetal from that file after showing you Apple's licence. Direct3D 9 uses Wine's own wined3d.
 - **x87 accelerator** (full edition). Rosetta translates x87 floating-point code slowly, and old 32-bit game engines use a lot of it. athei's x87sidecar takes that translation over inside the 32-bit Wine processes. On the test machine a 32-bit x87 micro-benchmark loop takes 3419 ms without it and 215 ms with it (about 16 times faster, identical results). That is a micro-benchmark of x87 code, not a game frame rate; how much a game gains has not been measured, and 64-bit games do not go through it.
 - **Steam window.** On macOS 27 Wine cannot draw Steam's own window; it stays black. The interface itself is rendered correctly by Steam's built-in browser, so a small native program reads the picture through that browser's debug port and sends mouse and keyboard input back. The game draws in its own window as usual. What this port is open to, and what not, is in [SECURITY.md](SECURITY.md).
@@ -153,18 +154,18 @@ Also:
 
 SSF Play is built on Wine and DXMT, which are open source. The apps' own programs are not: the launcher and setup scripts, the Steam window and the packaging are proprietary. They are not offered under an open-source licence, and the apps that contain them are covered by the terms at <https://play.ssf.network/legal>. See [LICENSE.md](LICENSE.md).
 
-- **Wine and DXMT are under LGPL-2.1-or-later.** DXMT's `winemetal.so` links LLVM 15.0.7, which is under Apache-2.0 WITH LLVM-exception. x87sidecar is under the MIT licence.
-- **What SSF Play changes and how it builds them is public**, as the LGPL asks: the seven patches to Wine, and the scripts that build Wine, DXMT and the libraries Wine uses. DXMT's source is not changed.
-- **Where the source is.** In the same place as the disk images, at `https://play.ssf.network/source/`, as three archives:
-  - [`crossover-sources-26.3.0.tar.gz`](https://play.ssf.network/source/crossover-sources-26.3.0.tar.gz): the Wine sources as CodeWeavers publishes them, unchanged (sha256 `ac99c8ca4b3848f3e81784135f023df266b61c2345726ea55a50b3e030dd6872`);
+- **Wine, GLib, GStreamer and DXMT are under LGPL-2.1-or-later.** DXMT's `winemetal.so` links LLVM 15.0.7, which is under Apache-2.0 WITH LLVM-exception. x87sidecar is under the MIT licence.
+- **What SSF Play changes and how it builds them is public**, as the LGPL asks: the seven patches to Wine, the build-time Python 3.12+ patch to GLib's `gdbus-codegen`, and the scripts that build Wine, GLib/GStreamer, DXMT and the libraries Wine uses. DXMT's source is not changed.
+- **Where the source is.** In the same place as the disk images, at `https://play.ssf.network/source/`, as three archives (plus `gvdb-0854af0fdb6d527a8d1999835ac2c5059976c210.tar.gz` for GLib's `gvdb` subproject):
+  - [`crossover-sources-26.3.0.tar.gz`](https://play.ssf.network/source/crossover-sources-26.3.0.tar.gz): the Wine, GLib 2.78.0 and GStreamer 1.24.4 sources as CodeWeavers publishes them, unchanged (sha256 `ac99c8ca4b3848f3e81784135f023df266b61c2345726ea55a50b3e030dd6872`);
   - [`dxmt-v0.80-247-gfb45156-src.tar.gz`](https://play.ssf.network/source/dxmt-v0.80-247-gfb45156-src.tar.gz): the unmodified DXMT source at commit [`fb45156`](https://github.com/3Shain/dxmt/tree/fb4515681daefb789a4d0f403c4bdbca88f3b3de), with its submodules;
-  - [`ssf-play-lgpl-sources-1.4.0.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.4.0.tar.gz): the patches and the build scripts, for version 1.4.0.
+  - [`ssf-play-lgpl-sources-1.4.1.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.4.1.tar.gz): the patches and the build scripts, for version 1.4.1.
 
   The content of the third archive is also the repository [ssf-play-lgpl-sources](https://github.com/Starry-Sky-Federation/ssf-play-lgpl-sources). The three archives are also attached to every release of the Community Build in this repository, so the free download has its source next to it as well.
 - **The libraries that come with the runtime.** The runtime carries libraries built with MacPorts. Those of eight projects are under the LGPL: gettext, gmp, gnutls, libiconv, libidn2, libtasn1, libunistring and nettle. The rest are under permissive licences, or offer one as a choice. The source archives of all of them, 20 files, are offered in the same place, unchanged, at `https://play.ssf.network/source/<file name>`. Where each archive comes from upstream, and the commits of the Portfiles the libraries were built with, are recorded in `share/licenses/BUNDLED-PORTS.txt` inside the disk image, together with the size and sha256 of each archive.
 
   <details>
-  <summary>The 20 files, for version 1.4.0</summary>
+  <summary>The 20 files, for version 1.4.1</summary>
 
   | Port | Licence the port declares | Source archive |
   |---|---|---|
