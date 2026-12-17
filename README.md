@@ -202,7 +202,9 @@ SSF Play is built on Wine and DXMT, which are open source. The apps' own program
 
 This repository takes reports and requests, not code: there is nothing here to send a pull request against. Changes to the LGPL parts belong to their own projects, or to the source repository named above. Conduct in the issues: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## Support the project
+## Support SSF
+
+Support SSF — not just SSF Play — on [GitHub Sponsors](https://github.com/sponsors/eztakesin) or [Ko-fi](https://ko-fi.com/eztakesin). Tips also help [S.S.F Exchange](https://exchange.ssf.network) and other SSF projects.
 
 SSF Play is made by one person. If it has been useful to you, you can send a donation in cryptocurrency to one of the addresses below: scan the code with your wallet, or copy the address from the box next to it. The same addresses, each with a copy button and in seven languages, are at <https://play.ssf.network/donate>.
 
