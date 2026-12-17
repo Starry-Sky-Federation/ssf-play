@@ -1,10 +1,10 @@
 # Shown as the "Sponsor" button on the repository page.
 #
-# Enable a line only after the account behind it exists and has been approved.
-# A handle that belongs to somebody else sends people's money to a stranger.
-#
-# github: [ACCOUNT]        # GitHub Sponsors: not set up yet
-# ko_fi: HANDLE            # Ko-fi: not set up yet
+# Support SSF (not just SSF Play): GitHub Sponsors + Ko-fi.
+# Starry-Sky-Federation Sponsors profile is pending GitHub approval;
+# add it to the github list once it is live.
+github: [eztakesin]
+ko_fi: eztakesin
 #
 # The donation page of the website: cryptocurrency addresses, each with its QR code.
 custom: ["https://play.ssf.network/donate"]
