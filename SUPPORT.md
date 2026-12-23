@@ -98,11 +98,11 @@ cat ~/Library/Application\ Support/SSF\ Play/wine/VERSION-ssfplay
 It looks like this:
 
 ```
-version=1.4.2
+version=1.4.3
 flavor=community
 wine=wine-11.0
 patches=<12 hex digits>
-dxmt=v0.80-247-gfb45156
+dxmt=v0.81
 built=<date>
 ```
 

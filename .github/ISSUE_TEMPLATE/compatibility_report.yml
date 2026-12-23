@@ -74,13 +74,13 @@ body:
         `cat ~/Library/Application\ Support/SSF\ Play/wine/VERSION-ssfplay`
       render: text
       placeholder: |
-        version=1.4.2
+        version=1.4.3
         flavor=full
         wine=wine-11.0
         patches=0123456789ab
-        dxmt=v0.80-247-gfb45156
+        dxmt=v0.81
         x87sidecar=v1.7.0
-        built=20261204
+        built=20261223
 
   - type: input
     id: macos
