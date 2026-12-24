@@ -28,6 +28,7 @@ body:
         - SSF Play BOCW
         - SSF Play Ghosts
         - SSF Play Ghosts MP
+        - SSF Play BO3
         - A game that has no app yet (a request; name it under Notes)
     validations:
       required: true
@@ -74,13 +75,13 @@ body:
         `cat ~/Library/Application\ Support/SSF\ Play/wine/VERSION-ssfplay`
       render: text
       placeholder: |
-        version=1.4.3
+        version=1.5.0
         flavor=full
         wine=wine-11.0
         patches=0123456789ab
         dxmt=v0.81
         x87sidecar=v1.7.0
-        built=20261223
+        built=20261224
 
   - type: input
     id: macos
@@ -114,7 +115,7 @@ body:
       options:
         - "On"
         - "Off"
-        - Does not apply (64-bit apps — CS2, MW2CR, BOCW, Ghosts, Ghosts MP — or the Community Build)
+        - Does not apply (64-bit apps — CS2, MW2CR, BOCW, Ghosts, Ghosts MP, BO3 — or the Community Build)
         - Not sure
 
   - type: textarea

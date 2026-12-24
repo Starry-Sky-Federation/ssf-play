@@ -20,7 +20,7 @@ Issues are public. Do not put an order number, the e-mail address you paid with 
 1. **Read the end of the log** (see below). A line that starts with `[error]` usually names what failed.
 2. **Press `F7`** in the Steam window and look for lines marked with a cross.
 3. **A dialog titled "Rosetta 2 is required".** Run `softwareupdate --install-rosetta --agree-to-license` in Terminal, then open the app again.
-4. **A dialog titled "SSF Play ... needs the runtime".** You opened one of the eight small apps of the full edition and it found no runtime. Drag `SSF Play CS2.app` from the full edition's disk image into the same folder and open the app again. The `SSF Play CS2.app` of the Community Build does not count: its runtime leaves out what the other eight apps need.
+4. **A dialog titled "SSF Play ... needs the runtime".** You opened one of the nine small apps of the full edition and it found no runtime. Drag `SSF Play CS2.app` from the full edition's disk image into the same folder and open the app again. The `SSF Play CS2.app` of the Community Build does not count: its runtime leaves out what the other nine apps need.
 5. **Nothing seems to happen after the setup.** A freshly installed Steam first downloads its own update, about 1.4 GB. If the connection drops during that, Steam quits and the app shows "Steam did not start." Open the app again; the download continues where it stopped.
 6. **A Steam pop-up (Properties, DLC, Settings, Steam Guard, Chat) is not visible, or the window does not react.** By default, the window stays on Steam's main window (only blocking EULA and install modals pop up automatically). Press **`F2`** to cycle through open Steam windows, or press **`F5`** to reconnect, refresh and return to Steam's main window.
 7. **A dialog says Steam is running with the settings of another app.** Choose "Restart Steam" to apply the settings of the app you opened. That interrupts downloads and closes a running game.
@@ -98,7 +98,7 @@ cat ~/Library/Application\ Support/SSF\ Play/wine/VERSION-ssfplay
 It looks like this:
 
 ```
-version=1.4.3
+version=1.5.0
 flavor=community
 wine=wine-11.0
 patches=<12 hex digits>
@@ -108,7 +108,7 @@ built=<date>
 
 The full edition says `flavor=full` and has one more line, `x87sidecar=v1.7.0`. Paste the whole output.
 
-If the setup did not get that far, the same file is inside the app that carries the runtime, at `SSF Play CS2.app/Contents/Resources/wine/VERSION-ssfplay`. The eight small apps hold a copy of the stamp they expect as `Contents/Resources/runtime-stamp`.
+If the setup did not get that far, the same file is inside the app that carries the runtime, at `SSF Play CS2.app/Contents/Resources/wine/VERSION-ssfplay`. The nine small apps hold a copy of the stamp they expect as `Contents/Resources/runtime-stamp`.
 
 ### macOS and the chip
 

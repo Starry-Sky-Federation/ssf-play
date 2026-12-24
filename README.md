@@ -34,6 +34,7 @@ I tested on one machine: a MacBook Pro with an M5 Max, on the macOS 27 beta. The
 | `SSF Play BOCW.app` | Call of Duty: Black Ops Cold War (Campaign only — **do not enter Multiplayer**: extremely high VAC / Game Ban risk) | 64-bit, Direct3D 12 | Apple D3DMetal (required; you install it yourself) | Smooth (known issue) |
 | `SSF Play Ghosts.app` | Call of Duty: Ghosts, campaign | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then (DXMT untested) | Smooth (known issues) |
 | `SSF Play Ghosts MP.app` | Call of Duty: Ghosts, multiplayer / Squads / Extinction (**servers empty — untested**) | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then | Included (untested) |
+| `SSF Play BO3.app` | Call of Duty: Black Ops III (Campaign tested smooth; **Multiplayer & Zombies untested**) | 64-bit, Direct3D 11 | DXMT | Smooth (Campaign) |
 
 The statuses are what I saw while playing the games on the test machine.
 
@@ -45,6 +46,10 @@ If you run one of the apps on another Mac, a [compatibility report](https://gith
 
 ## Known issues
 
+- **`SSF Play BO3.app` (Campaign tested smooth with no bugs; Multiplayer & Zombies untested):**
+  - Campaign runs smoothly with no bugs on the included open-source DXMT (`v0.81`). The app is fixed to DXMT (it does not use Apple D3DMetal, which crashes on level load in this title).
+  - **Multiplayer and Zombies have not been tested by the developer yet.** Avoid public VAC matchmaking and test with a secondary account first if you try online modes.
+  Details: <https://play-docs.ssf.network/games/black-ops-3/>.
 - **`SSF Play Ghosts.app` (Campaign tested smooth on M5 Max max settings) & `SSF Play Ghosts MP.app` (servers empty — untested):**
   1. `SSF Play Ghosts.app` (`209160`): under Apple D3DMetal, **cutscenes and the campaign mission-select screen** display a green screen (in-game campaign gameplay itself runs smoothly at max settings on M5 Max); open-source DXMT has not been tested yet for this title.
   2. `SSF Play Ghosts.app` (`209160`): maximum in-game resolution is limited to the scaled resolution selected in macOS Display settings (HiDPI has no effect).
@@ -61,14 +66,14 @@ If you run one of the apps on another Mac, a [compatibility report](https://gith
 | | Community Build | Full edition |
 |---|---|---|
 | Price | Free | Shown as $10 and charged as ¥1,500 JPY, once; checkout shows the amount in your local currency |
-| Apps | `SSF Play CS2.app` | All nine apps in the table above |
+| Apps | `SSF Play CS2.app` | All ten apps in the table above |
 | x87 accelerator | No | Yes |
 | 32-bit DXMT | No | Yes |
 | Disk image | `SSF-Play-Community-<version>.dmg` | `SSF-Play-<version>.dmg` |
 | Where to get it | The [Releases](https://github.com/Starry-Sky-Federation/ssf-play/releases) of this repository | <https://play.ssf.network> |
 
 - **Community Build.** One app, `SSF Play CS2.app`, and a `Read Me.txt`. Its runtime leaves out the x87 accelerator and the 32-bit DXMT; only the old 32-bit games need those, and their apps are not in this build. Use it to find out whether SSF Play runs on your Mac.
-- **Full edition.** All nine apps and the complete runtime, with a `Read Me.txt`. It is sold at <https://play.ssf.network>; the terms are at <https://play.ssf.network/legal>. It is not available from this repository.
+- **Full edition.** All ten apps and the complete runtime, with a `Read Me.txt`. It is sold at <https://play.ssf.network>; the terms are at <https://play.ssf.network/legal>. It is not available from this repository.
 
 Both disk images are signed with a Developer ID and notarised by Apple, and the notarisation ticket is stapled to each image. Each release here gives the SHA-256 of its disk image; compare it with the output of `shasum -a 256` on the file you downloaded.
 
@@ -79,7 +84,7 @@ All apps share one runtime, one Steam and one library. A Mac that has the full r
 You need an Apple Silicon Mac with macOS 27 (a beta at the time of writing, and the only version tested), your own Steam account, and the games in its library. Allow about 0.5 GB for the app that carries the runtime, the same again for the copy that the setup makes, about 1.4 GB for the Steam client, and the size of each game.
 
 1. Install Rosetta 2 if it is missing: `softwareupdate --install-rosetta --agree-to-license` in Terminal. The apps check for it and show this command if it is not there.
-2. Open the disk image and drag the apps onto the Applications shortcut. With the full edition, drag all nine: only `SSF Play CS2.app` carries the runtime (about 0.5 GB). The other eight are under 2 MB each and take the runtime from it on their first run.
+2. Open the disk image and drag the apps onto the Applications shortcut. With the full edition, drag all ten: only `SSF Play CS2.app` carries the runtime (about 0.5 GB). The other nine are under 2 MB each and take the runtime from it on their first run.
 3. Open any of the apps. macOS shows its usual question for an app downloaded from the internet; confirm it. The first-time setup then takes a few minutes and runs once. It copies the runtime to `~/Library/Application Support/SSF Play`, asks once, in `SSF Play CS2.app`, `SSF Play BOCW.app`, `SSF Play Ghosts.app` or `SSF Play Ghosts MP.app`, whether to install Apple's D3DMetal (press Return to carry on with the open-source DXMT), creates an isolated Windows environment and installs Steam.
 4. Sign in with your own Steam account in the window that opens, and install the game from your library. A freshly installed Steam first updates itself (about 1.4 GB). Opening an app whose game is not yet installed (and owned) automatically opens Steam's Install dialog, and any required third-party EULA pops up automatically so you can review and accept it yourself. Once the game is installed, press `F9` or open the app again to start it. Press **`F2`** at any time to switch between open Steam windows (see [Hotkeys](#hotkeys)).
 
@@ -159,13 +164,13 @@ SSF Play is built on Wine and DXMT, which are open source. The apps' own program
 - **Where the source is.** In the same place as the disk images, at `https://play.ssf.network/source/`, as three archives (plus `gvdb-0854af0fdb6d527a8d1999835ac2c5059976c210.tar.gz` for GLib's `gvdb` subproject):
   - [`crossover-sources-26.3.0.tar.gz`](https://play.ssf.network/source/crossover-sources-26.3.0.tar.gz): the Wine, GLib 2.78.0 and GStreamer 1.24.4 sources as CodeWeavers publishes them, unchanged (sha256 `ac99c8ca4b3848f3e81784135f023df266b61c2345726ea55a50b3e030dd6872`);
   - [`dxmt-v0.81-src.tar.gz`](https://play.ssf.network/source/dxmt-v0.81-src.tar.gz): the unmodified DXMT source at tag `v0.81`, commit [`ca4f7fb`](https://github.com/3Shain/dxmt/tree/ca4f7fb1865e8b5bf4e09026ed1763898b2e6709), with its submodules;
-  - [`ssf-play-lgpl-sources-1.4.3.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.4.3.tar.gz): the patches and the build scripts, for version 1.4.3.
+  - [`ssf-play-lgpl-sources-1.5.0.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.5.0.tar.gz): the patches and the build scripts, for version 1.5.0.
 
   The content of the third archive is also the repository [ssf-play-lgpl-sources](https://github.com/Starry-Sky-Federation/ssf-play-lgpl-sources). The three archives are also attached to every release of the Community Build in this repository, so the free download has its source next to it as well.
 - **The libraries that come with the runtime.** The runtime carries libraries built with MacPorts. Those of eight projects are under the LGPL: gettext, gmp, gnutls, libiconv, libidn2, libtasn1, libunistring and nettle. The rest are under permissive licences, or offer one as a choice. The source archives of all of them, 20 files, are offered in the same place, unchanged, at `https://play.ssf.network/source/<file name>`. Where each archive comes from upstream, and the commits of the Portfiles the libraries were built with, are recorded in `share/licenses/BUNDLED-PORTS.txt` inside the disk image, together with the size and sha256 of each archive.
 
   <details>
-  <summary>The 20 files, for version 1.4.3</summary>
+  <summary>The 20 files, for version 1.5.0</summary>
 
   | Port | Licence the port declares | Source archive |
   |---|---|---|
