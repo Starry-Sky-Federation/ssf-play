@@ -82,12 +82,12 @@ body:
         If the first-time setup did not get that far, give the version from the name of the disk image you downloaded.
       render: text
       placeholder: |
-        version=1.5.0
+        version=1.5.1
         flavor=community
         wine=wine-11.0
         patches=0123456789ab
         dxmt=v0.81
-        built=20261224
+        built=20261230
     validations:
       required: true
 

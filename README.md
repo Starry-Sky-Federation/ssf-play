@@ -31,7 +31,7 @@ I tested on one machine: a MacBook Pro with an M5 Max, on the macOS 27 beta. The
 | `SSF Play BO2 Zombies.app` | Call of Duty: Black Ops II, Zombies | 32-bit, Direct3D 11 | 32-bit DXMT, with the x87 accelerator | Smooth |
 | `SSF Play MW3.app` | Call of Duty: Modern Warfare 3 (2011), campaign and Special Ops | 32-bit, Direct3D 9 | Wine's wined3d on OpenGL, with the x87 accelerator | Smooth |
 | `SSF Play MW2CR.app` | Call of Duty: Modern Warfare 2 Campaign Remastered, campaign (from Battle.net, not from Steam) | 64-bit, Direct3D 11 | DXMT | Smooth |
-| `SSF Play BOCW.app` | Call of Duty: Black Ops Cold War (Campaign only — **do not enter Multiplayer**: extremely high VAC / Game Ban risk) | 64-bit, Direct3D 12 | Apple D3DMetal (required; you install it yourself) | Smooth (known issue) |
+| `SSF Play BOCW.app` | Call of Duty: Black Ops Cold War (Campaign; in Multiplayer **only Custom Games against bots — never public or ranked matchmaking**: extremely high VAC / Game Ban risk) | 64-bit, Direct3D 12 | Apple D3DMetal (required; you install it yourself) | Smooth (known issue) |
 | `SSF Play Ghosts.app` | Call of Duty: Ghosts, campaign | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then (DXMT untested) | Smooth (known issues) |
 | `SSF Play Ghosts MP.app` | Call of Duty: Ghosts, multiplayer / Squads / Extinction (**servers empty — untested**) | 64-bit, Direct3D 11 | D3DMetal once you have installed it yourself, DXMT until then | Included (untested) |
 | `SSF Play BO3.app` | Call of Duty: Black Ops III (Campaign tested smooth; **Multiplayer & Zombies untested**) | 64-bit, Direct3D 11 | DXMT | Smooth (Campaign) |
@@ -56,7 +56,7 @@ If you run one of the apps on another Mac, a [compatibility report](https://gith
   3. `SSF Play Ghosts MP.app` (`209170`, Multiplayer / Squads / Extinction): online servers are currently empty, so multiplayer remains untested by the developer. Avoid public VAC matchmaking; stick to Squads (bots) or private matches on a secondary account first.
   Details: <https://play-docs.ssf.network/known-issues/>.
 - **`SSF Play BOCW.app`:**
-  - **SEVERE WARNING — Do not enter Multiplayer:** entering online Multiplayer carries an extremely high risk of a permanent VAC / Steam Game Ban, and because the PC version is always-online, a permanent ban locks you out of the entire game including the single-player Campaign.
+  - **SEVERE WARNING — Multiplayer only in Custom Games against bots:** never join public or ranked matchmaking; it carries an extremely high risk of a permanent VAC / Steam Game Ban, and because the PC version is always-online, a permanent ban locks you out of the entire game including the single-player Campaign.
   - Known bug: the optional HD Texture Pack cannot be downloaded. Skip it and play with standard textures.
 - Fixed in 1.1.1: `SSF Play MW2CR.app` froze when the third mission of its game started, and on the macOS 27 beta the whole display could freeze with it. The app now runs the game on DXMT, with a cap on tessellation, and no longer uses Apple's D3DMetal. Details: <https://play-docs.ssf.network/known-issues/>.
 - While you play, use an English keyboard input source (ABC, for example). A Chinese or Japanese input method takes some keys for itself, the space bar among them, and the game then does not get them.
@@ -110,15 +110,17 @@ These work in the Steam window of an app. Every other key goes to Steam.
 |---|---|
 | `F9` | Start this app's game |
 | `F8` twice | Turn the x87 accelerator on or off (32-bit games only; restarts Steam) |
-| `F7` | Diagnostics panel: checks each part of the chain; in `SSF Play CS2.app`, `SSF Play BOCW.app`, `SSF Play Ghosts.app` and `SSF Play Ghosts MP.app` you can install D3DMetal from there, from your own Game Porting Toolkit download, and later update it from a newer one |
+| `F7` | Diagnostics panel: checks each part of the chain; lets you switch Steam accounts (`Switch Steam account…`); in `SSF Play CS2.app`, `SSF Play BOCW.app`, `SSF Play Ghosts.app` and `SSF Play Ghosts MP.app` you can install D3DMetal from there, from your own Game Porting Toolkit download, and later update it from a newer one |
 | `F6` | Show the graphics layer in use. It is fixed per app: `SSF Play CS2.app`, `SSF Play Ghosts.app` and `SSF Play Ghosts MP.app` use D3DMetal once you have installed it (DXMT until then), and `SSF Play BOCW.app` requires D3DMetal. Pressed twice in any of these apps, it starts the installation of D3DMetal while that is missing (restarts Steam) |
 | `F5` | Reconnect, refresh, and snap back to Steam's main window |
 | **`F2`** | **Switch Steam windows** (Game Properties, DLC, Settings, Steam Guard, Chat, etc. — hidden menus and tooltips are skipped automatically) |
+| `⌘V` / `⌘A` / `⌘C` / `⌘X` / `⌘Z` | Standard macOS clipboard and editing shortcuts in Steam text fields (`⌘V` pastes passwords and fills multi-box Steam Guard codes; `⌘C` is disabled on password fields; `⌘⇧Z` redoes) |
 
-> **Important — Switching Steam windows with `F2`:**
+> **Important — Switching Steam windows with `F2` & switching Steam accounts:**
 > - **By default, the window stays on Steam's main window** — chat windows, friends lists, advertisements, special offers and news pop-ups will **not** jump in front of it.
-> - **Blocking confirmation dialogs appear automatically:** when Steam opens a required modal (such as a third-party **EULA / licence agreement**, an **Install wizard**, a **CD key**, or a **launch option** prompt), SSF Play automatically switches to it so you can review and click it yourself, then returns to Steam's main window once closed.
+> - **Sign-in windows and blocking confirmation dialogs appear automatically:** Steam sign-in windows (in all seven supported languages) and required modals (such as a third-party **EULA / licence agreement**, an **Install wizard**, a **CD key**, or a **launch option** prompt) pop up automatically so you can review and interact with them, then return to Steam's main window once closed.
 > - **Use `F2` for any other Steam window:** whenever you open Game Properties, DLC, Steam Settings, Steam Guard or Chat, press **`F2`** to cycle to it. Press **`F5`** at any time to refresh and return straight to Steam's main window.
+> - **Switching Steam accounts:** choose **`Switch Steam account…`** from the globe menu in the macOS menu bar (or press **`F7`** and click **`Switch Steam account…`**). SSF Play clears Steam's auto-login while keeping your saved accounts in Steam's one-click account chooser and restarts Steam at the sign-in screen.
 
 Each app writes a log to `~/Library/Logs/<App name>.log`, for example `SSF Play CS2.log`. Settings for one app can be put in `~/Library/Application Support/SSF Play/<App name>.env` as `export NAME=value` lines.
 
@@ -164,13 +166,13 @@ SSF Play is built on Wine and DXMT, which are open source. The apps' own program
 - **Where the source is.** In the same place as the disk images, at `https://play.ssf.network/source/`, as three archives (plus `gvdb-0854af0fdb6d527a8d1999835ac2c5059976c210.tar.gz` for GLib's `gvdb` subproject):
   - [`crossover-sources-26.3.0.tar.gz`](https://play.ssf.network/source/crossover-sources-26.3.0.tar.gz): the Wine, GLib 2.78.0 and GStreamer 1.24.4 sources as CodeWeavers publishes them, unchanged (sha256 `ac99c8ca4b3848f3e81784135f023df266b61c2345726ea55a50b3e030dd6872`);
   - [`dxmt-v0.81-src.tar.gz`](https://play.ssf.network/source/dxmt-v0.81-src.tar.gz): the unmodified DXMT source at tag `v0.81`, commit [`ca4f7fb`](https://github.com/3Shain/dxmt/tree/ca4f7fb1865e8b5bf4e09026ed1763898b2e6709), with its submodules;
-  - [`ssf-play-lgpl-sources-1.5.0.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.5.0.tar.gz): the patches and the build scripts, for version 1.5.0.
+  - [`ssf-play-lgpl-sources-1.5.1.tar.gz`](https://play.ssf.network/source/ssf-play-lgpl-sources-1.5.1.tar.gz): the patches and the build scripts, for version 1.5.1.
 
   The content of the third archive is also the repository [ssf-play-lgpl-sources](https://github.com/Starry-Sky-Federation/ssf-play-lgpl-sources). The three archives are also attached to every release of the Community Build in this repository, so the free download has its source next to it as well.
 - **The libraries that come with the runtime.** The runtime carries libraries built with MacPorts. Those of eight projects are under the LGPL: gettext, gmp, gnutls, libiconv, libidn2, libtasn1, libunistring and nettle. The rest are under permissive licences, or offer one as a choice. The source archives of all of them, 20 files, are offered in the same place, unchanged, at `https://play.ssf.network/source/<file name>`. Where each archive comes from upstream, and the commits of the Portfiles the libraries were built with, are recorded in `share/licenses/BUNDLED-PORTS.txt` inside the disk image, together with the size and sha256 of each archive.
 
   <details>
-  <summary>The 20 files, for version 1.5.0</summary>
+  <summary>The 20 files, for version 1.5.1</summary>
 
   | Port | Licence the port declares | Source archive |
   |---|---|---|
